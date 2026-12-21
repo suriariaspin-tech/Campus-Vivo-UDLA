@@ -1,39 +1,39 @@
 ---
-version: alpha
-name: TODO nombre de la app
-description: TODO una frase sobre cómo debe sentirse la interfaz (por ejemplo, "clara y tranquila, para estudiantes con prisa").
+version: 1
+name: CampusVivo
+description: Interfaz móvil clara y tranquila para que estudiantes de la UDLA encuentren un espacio adecuado sin recorrer el campus innecesariamente.
 colors:
-  primary: "#8f0000"
+  primary: "#167A55"
   on-primary: "#ffffff"
   surface: "#ffffff"
-  surface-alt: "#f6f1f1"
-  on-surface: "#222222"
-  on-surface-muted: "#555555"
-  line: "#cccccc"
-  success: "#2e7d32"
-  error: "#c62828"
-  focus: "#1565c0"
+  surface-alt: "#F5F8F5"
+  on-surface: "#1D2B24"
+  on-surface-muted: "#77847B"
+  line: "#DCE6DE"
+  success: "#137C51"
+  error: "#C73737"
+  focus: "#347DEB"
   frame: "#222222"
-  backdrop: "#e6e6e6"
+  backdrop: "#E6E6E6"
 typography:
   title:
-    fontFamily: Arial
+    fontFamily: Inter
     fontSize: 24px
-    fontWeight: 700
-    lineHeight: 1.25
+    fontWeight: 800
+    lineHeight: 1.2
   body:
-    fontFamily: Arial
-    fontSize: 18px
+    fontFamily: Inter
+    fontSize: 14px
     fontWeight: 400
     lineHeight: 1.5
   label:
-    fontFamily: Arial
-    fontSize: 16px
+    fontFamily: Inter
+    fontSize: 12px
     fontWeight: 700
     lineHeight: 1.3
 rounded:
-  sm: 4px
-  md: 8px
+  sm: 13px
+  md: 15px
   frame: 44px
 spacing:
   xs: 4px
@@ -52,7 +52,7 @@ components:
   card:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.on-surface}"
-    rounded: "{rounded.md}"
+    rounded: 19px
     padding: 16px
   phone-frame:
     backgroundColor: "{colors.backdrop}"
@@ -65,38 +65,58 @@ components:
 
 # DESIGN.md
 
-Sistema visual de la app, en el formato [DESIGN.md](https://github.com/google-labs-code/design.md). El agente lo lee antes de escribir CSS. Los valores del encabezado son los normativos y deben coincidir con `css/tokens.css`.
-
-TODO: reemplacen los valores de ejemplo del encabezado por los de su Figma (en Figma: seleccionar un elemento → panel derecho → Fill, Text y Auto layout). Los de ejemplo son los colores de la UDLA.
+Sistema visual de CampusVivo basado en el primer archivo de Figma, **Campus Vivo — Prototipo HCI**. Los valores del encabezado son normativos y deben coincidir con css/tokens.css.
 
 ## Overview
 
-TODO: cómo debe sentirse la interfaz y para quién (de su persona).
+La interfaz debe sentirse clara, serena y directa. Está pensada para estudiantes que consultan información mientras se desplazan por el campus o tienen poco tiempo entre clases. Primero se muestra el estado general del espacio; el detalle se presenta cuando el usuario lo necesita.
 
 ## Colors
 
-TODO: para qué se usa cada color (por ejemplo, "primary solo para el botón principal de cada pantalla"). Revisen el contraste del texto con [WebAIM](https://webaim.org/resources/contrastchecker/): 4,5:1 como mínimo.
+- **Verde principal (#167A55):** marca, acciones principales y navegación activa.
+- **Fondo (#F5F8F5):** fondo general suave de las pantallas.
+- **Blanco (#FFFFFF):** tarjetas, campos y superficies principales.
+- **Texto principal (#1D2B24):** títulos y contenido prioritario.
+- **Texto secundario (#77847B):** descripciones y datos auxiliares.
+- **Líneas (#DCE6DE):** bordes suaves de campos y tarjetas.
+- **Verde de disponibilidad (#137C51):** estado favorable y confirmaciones.
+- **Rojo (#C73737):** estado saturado o error; siempre acompañado por una etiqueta o símbolo.
+- **Azul (#347DEB):** foco visible para navegación con teclado.
+
+En el mapa, los edificios se representan con verde pálido (#C9DCCF) y las vías con blanco. La ocupación también puede utilizar señales de color, pero nunca debe comunicarse solo mediante el color: se acompaña con texto e icono.
 
 ## Typography
 
-TODO: qué tipografía usa su Figma y en qué tamaños. Si es de Google Fonts, el agente la carga desde `index.html`; si no, usen Arial.
+El primer Figma utiliza **Inter**. Los títulos principales se aproximan a 24 px y peso extra bold; el texto de apoyo se presenta en tamaños menores. Para la implementación se debe preservar la jerarquía y aumentar textos pequeños cuando sea necesario para legibilidad, sin cambiar el contenido ni la composición general. Los objetivos táctiles deben medir al menos 44 px.
 
 ## Layout
 
-Celular primero (390 px de ancho), una columna.
+Diseño celular primero, ancho de referencia de 390 px y una columna.
 
-**Vista:** TODO: elijan una y borren la otra.
+**Vista:** celular.
 
-- `todas`: su Figma tiene versión de computador o la app debe verse bien en los dos. Describan cómo cambia en escritorio.
-- `celular`: su Figma es solo de teléfono. No se diseña versión de escritorio: en el computador la app se ve dentro de un marco de celular (`phone-frame`). Se activa con `data-vista="celular"` en la etiqueta `<html>` de `index.html`.
+El Figma seleccionado es solo móvil. No se diseña una distribución de escritorio nueva: en el computador la aplicación se ve centrada dentro de un marco de celular de 390 px. Se activa con data-vista="celular" en la etiqueta html de index.html. El contenido puede desplazarse verticalmente dentro del marco cuando supera su altura visible.
 
 ## Components
 
-TODO: botones, tarjetas, campos y mensajes de su Figma, con sus estados (normal, presionado, desactivado, error).
+- **Header:** marca CampusVivo y acceso de menú; en pantallas interiores se utiliza botón de regreso y título.
+- **Búsqueda:** campo blanco, borde suave, icono y texto de ayuda.
+- **Mapa:** superficie verde pálida con edificios, vías y pines de estado.
+- **Píldoras de estado:** texto breve con símbolo y color; ejemplos: Actualizado, Saturado y Disponible.
+- **Tarjetas de espacio:** icono, nombre, estado o dato relevante y flecha de acceso.
+- **Filtros:** opciones grandes y distinguibles para categorías o necesidades.
+- **Botón principal:** verde, texto blanco, altura mínima de 48 px.
+- **Navegación inferior:** Mapa, Espacios, Guardados y Perfil; mantenerla consistente.
+- **Mensajes:** confirmación visible después de reportar y mensaje comprensible cuando no haya resultados o datos.
 
 ## Do's and Don'ts
 
-- Sí: un solo botón principal por pantalla.
-- Sí: objetivos táctiles de 44 px o más y letra de 16 px o más.
-- No: comunicar algo solo con color (agregar texto o ícono).
-- TODO: sus propias reglas.
+- Sí: mantener una sola acción principal destacada por pantalla.
+- Sí: usar lenguaje cotidiano y etiquetas breves.
+- Sí: acompañar estados con texto e iconos, además del color.
+- Sí: permitir volver atrás y cambiar de filtro sin perder contexto.
+- Sí: asegurar objetivos táctiles de 44 px o más.
+- Sí: probar la legibilidad de los textos pequeños en un teléfono real.
+- No: presentar datos simulados como mediciones reales o en tiempo real.
+- No: mostrar la ubicación de estudiantes individuales.
+- No: agregar pantallas del segundo archivo de Figma al flujo seleccionado.
