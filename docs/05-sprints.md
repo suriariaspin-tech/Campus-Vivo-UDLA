@@ -9,35 +9,42 @@ Este registro distingue el plan del backlog de las actividades que ya están ver
 
 ### Qué se hizo
 
-Al iniciar el registro, el repositorio ya contiene la plantilla del curso y la documentación del proyecto se está adaptando. La aplicación todavía muestra las pantallas de demostración de la plantilla; no se ha verificado la implementación de las historias del Sprint 1.
+Se adaptó la plantilla del curso a la identidad visual de CampusVivo y se creó una primera implementación con las diez secciones del primer Figma seleccionado. Se añadieron navegación, directorio y filtros, fichas de espacios, búsqueda por necesidad, favoritos con almacenamiento local, formulario de reporte y ajuste de tamaño de texto.
 
-| Historia | Qué se construyó | Quién la revisó | Commit |
+La aplicación se publicó mediante GitHub Pages en:
+
+https://suriariaspin-tech.github.io/Campus-Vivo-UDLA/
+
+El despliegue de GitHub Actions terminó correctamente. Suri realizó una revisión inicial de la versión publicada e informó que se visualiza y funciona correctamente. La revisión detallada de cada criterio de aceptación y las pruebas con participantes todavía deben registrarse por separado.
+
+| Historia | Qué se construyó | Quién la revisó | Commit / evidencia |
 |---|---|---|---|
-| HU01 | Pendiente de implementación y comprobación. | Pendiente | No registrado |
-| HU02 | Pendiente de implementación y comprobación. | Pendiente | No registrado |
-| HU03 | Pendiente de implementación y comprobación. | Pendiente | No registrado |
-| HU04 | Pendiente de implementación y comprobación. | Pendiente | No registrado |
-| HU11 | Pendiente de implementación y comprobación. | Pendiente | No registrado |
+| HU01 | Inicio con mapa ilustrado, tarjetas destacadas y directorio navegable. | Suri Arias: revisión inicial de la aplicación publicada. | Implementación en rama main; validar el criterio completo. |
+| HU02 | Ficha de Biblioteca con ocupación, puestos libres y ruido referenciales. | Pendiente de prueba específica. | Pendiente de registrar prueba del criterio. |
+| HU03 | Ficha de Cafetería con ocupación y espera estimada referenciales. | Pendiente de prueba específica. | Pendiente de registrar prueba del criterio. |
+| HU04 | Se muestra una nota de actualización de demostración en las fichas. | Pendiente de comprobar formato y claridad. | Pendiente de prueba del criterio. |
+| HU11 | Barra inferior con acceso a Mapa, Espacios, Guardados y Perfil. | Suri Arias: revisión inicial de la aplicación publicada. | Pendiente de registrar prueba de todas las rutas. |
 
 ### Prueba con el equipo vecino
 
-No se ha registrado todavía una prueba del flujo funcional de CampusVivo en la aplicación web. No se inventan participantes, resultados ni comentarios.
+No se ha registrado todavía una prueba con un equipo vecino ni se dispone de una ficha de resultados. No se inventan participantes, tiempos ni comentarios.
 
 ### Diferencias con el Figma y decisión
 
-| Diferencia identificada al revisar la plantilla inicial | Decisión | Dato o razón |
+| Diferencia identificada al revisar la implementación inicial | Decisión | Dato o razón |
 |---|---|---|
-| La plantilla muestra una pantalla genérica de prueba, no Inicio de CampusVivo. | Corregir al implementar HU01. | El primer Figma define Inicio con mapa, búsqueda y espacios destacados. |
-| La plantilla tiene dos pantallas de demostración y no las diez secciones del prototipo. | Corregir progresivamente según HU01–HU11. | El flujo y las diez secciones están documentados en docs/03-figma.md. |
-| La plantilla utiliza colores de ejemplo rojo/gris y tipografía Arial. | Corregir para aplicar el sistema visual verde e Inter. | Los colores y tipografía se identificaron en el primer Figma y se documentan en docs/DESIGN.md. |
-| La navegación inicial solo demuestra el cambio entre Inicio y Prueba. | Corregir con navegación interna consistente. | HU11 pide acceder a secciones principales y el backlog documenta que enlaces previos apuntaban a 127.0.0.1. |
+| El mapa de la aplicación es una ilustración construida con CSS y no una cartografía exacta del campus. | Mantenerlo provisionalmente y revisar fidelidad. | El primer Figma presenta un mapa ilustrado; la implementación demuestra la relación espacial y permite abrir fichas. |
+| Las cifras de ocupación, puestos, espera y equipos son demostrativas. | Mantenerlas, identificándolas como datos simulados. | El proyecto no cuenta con integración institucional o sensores en vivo. |
+| El flujo utiliza navegación interna mediante enlaces con hash. | Mantener y probar todos los destinos. | Evita enlaces locales a 127.0.0.1 y mantiene la navegación dentro de la aplicación. |
+| La plantilla inicial de demostración fue reemplazada por las secciones de CampusVivo. | Corregido en la implementación inicial. | El primer Figma define diez secciones documentadas en docs/03-figma.md. |
+| Se añadió un control Aa para aumentar el tamaño del texto. | Mantener como ajuste de accesibilidad complementario. | Apoya la legibilidad sin cambiar el flujo principal. |
 
 ### Fidelidad al cerrar el sprint
 
-- **Cómo se ve:** todavía no evaluada; la plantilla no reproduce el primer Figma.
-- **Qué hace:** todavía no evaluada; las historias siguen pendientes de implementación.
-- **Evidencia que falta:** versión funcional, URL pública y prueba del flujo principal.
+- **Cómo se ve:** primera implementación disponible; falta una comparación pantalla por pantalla con Figma.
+- **Qué hace:** primera versión con interacciones principales; falta validar cada criterio de aceptación y persistencia.
+- **Evidencia que falta:** pruebas específicas de HU01–HU04 y HU11, revisión del equipo vecino y registro de diferencias finales.
 
 ### Al cerrar: qué sigue y qué nos frena
 
-El siguiente paso es implementar HU01, HU02, HU03, HU04 y HU11 en la plantilla, comprobarlas en celular y computador y publicar la primera versión. El registro de diferencias debe actualizarse después de probar la aplicación real; no se deben convertir planes en resultados.
+La URL pública ya está disponible. El siguiente paso es probar cada historia en la aplicación publicada, especialmente la persistencia de favoritos y reportes, los filtros, el flujo de búsqueda y el regreso entre pantallas. Después se corrigen las diferencias visuales identificadas y se documentan los resultados reales de las pruebas.
