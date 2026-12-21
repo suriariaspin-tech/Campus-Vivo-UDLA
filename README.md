@@ -1,4 +1,4 @@
-URL pública (pendiente de activar GitHub Pages): https://suriariaspin-tech.github.io/Campus-Vivo-UDLA/
+https://suriariaspin-tech.github.io/Campus-Vivo-UDLA/
 
 # CampusVivo — UDLA
 
@@ -6,9 +6,8 @@ Aplicación web móvil para consultar los espacios del campus, conocer su dispon
 
 **Equipo:** NRC 5447 · Joel Cruz, Juan Pablo Vázquez y Suri Arias.  
 **Repositorio:** https://github.com/suriariaspin-tech/Campus-Vivo-UDLA  
+**Aplicación publicada:** https://suriariaspin-tech.github.io/Campus-Vivo-UDLA/  
 **Prototipo de Figma utilizado:** [Campus Vivo — Prototipo HCI](https://www.figma.com/design/I1LAnVV2LEGo8Z82dllPlB/Campus-Vivo-%E2%80%94-Prototipo-HCI?node-id=14-2&t=mFrLutCiAnBFs3OX-1)
-
-> La URL pública indicada está prevista para GitHub Pages; todavía debe activarse en Settings → Pages y comprobarse cuando la aplicación esté implementada.
 
 ## Qué es CampusVivo
 
@@ -32,9 +31,9 @@ Los datos de ocupación, puestos, espera y equipos incluidos en el prototipo son
 | Aplicación web | index.html, css/ y js/ |
 | Prompts de trabajo | [prompts/](prompts/) |
 
-## Tecnología prevista
+## Tecnología
 
-Se utiliza la plantilla del curso con HTML, CSS y JavaScript sin proceso de compilación. La persistencia local de reportes y favoritos se realizará con localStorage. La publicación prevista es GitHub Pages.
+La aplicación se desarrolla con HTML, CSS y JavaScript sin proceso de compilación. Los reportes y favoritos se guardan localmente mediante localStorage. La publicación se realiza con GitHub Pages.
 
 Para abrir la versión local, se puede abrir index.html en un navegador. En VS Code o Codespaces también se puede utilizar Live Server. Los pasos de publicación se describen en [docs/07-tecnologia.md](docs/07-tecnologia.md).
 
@@ -46,4 +45,4 @@ Nunca subir claves, tokens ni contraseñas al repositorio.
 
 ## Estado de la entrega
 
-La documentación inicial se está adaptando a los materiales de CampusVivo. La aplicación todavía debe implementarse, probarse en celular y computador, y publicarse. Los estados de las historias y las pruebas deben actualizarse únicamente después de comprobar cada funcionalidad.
+CampusVivo ya está publicada en GitHub Pages y la primera versión fue revisada por el equipo. Las historias de usuario deben marcarse como terminadas únicamente después de comprobar cada criterio de aceptación; los resultados de pruebas y las diferencias con Figma se registran en docs/05-sprints.md.
