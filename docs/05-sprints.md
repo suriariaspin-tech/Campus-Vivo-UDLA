@@ -25,6 +25,21 @@ El despliegue de GitHub Actions terminó correctamente. Suri realizó una revisi
 | HU04 | Se muestra una nota de actualización de demostración en las fichas. | Pendiente de comprobar formato y claridad. | Pendiente de prueba del criterio. |
 | HU11 | Barra inferior con acceso a Mapa, Espacios, Guardados y Perfil. | Suri Arias: revisión inicial de la aplicación publicada. | Pendiente de registrar prueba de todas las rutas. |
 
+### Prueba funcional de HU01 realizada por el equipo
+
+- **Fecha:** 20 de diciembre de 2026.
+- **Aplicación probada:** https://suriariaspin-tech.github.io/Campus-Vivo-UDLA/
+- **Responsable de la comprobación:** Suri Arias.
+- **Tipo de prueba:** recorrido funcional exploratorio del criterio de aceptación; no corresponde a la prueba con equipo vecino ni a una medición formal con participantes externos.
+
+| Comprobación | Resultado | Observación |
+|---|---|---|
+| Los marcadores de Biblioteca, Cafetería y Laboratorios abren sus fichas. | Correcto | La responsable confirmó que los tres marcadores funcionan. |
+| El directorio muestra los espacios y los filtros de categoría responden. | Correcto | Se probaron las categorías Estudio, Comida y Laboratorios. |
+| Se puede regresar desde una ficha a la sección anterior. | Correcto | La responsable confirmó que conserva la sección anterior. |
+
+**Resultado de HU01:** aprobada en esta comprobación funcional. No se identificaron fallos, por lo que no se requirieron correcciones para esta historia. Se marca como **Hecha** en `docs/04-backlog.md`.
+
 ### Prueba con el equipo vecino
 
 No se ha registrado todavía una prueba con un equipo vecino ni se dispone de una ficha de resultados. No se inventan participantes, tiempos ni comentarios.
