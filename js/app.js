@@ -7,6 +7,7 @@ const ESPACIOS = [
 let filtroActual='Todos';
 let necesidadActual='';
 let pantallaAnterior='inicio';
+let pantallaActual='inicio';
 function pantallaDeLaUrl(){const n=location.hash.replace(/^#\/?/,'');return document.querySelector('[data-pantalla="'+n+'"]')?n:'inicio';}
 function irA(nombre){location.hash='#/'+nombre;}
 function mostrar(nombre){
@@ -49,5 +50,14 @@ document.getElementById('form-reporte').addEventListener('submit',function(ev){
  const msg=document.getElementById('reporte-confirmacion');msg.hidden=false;msg.textContent='¡Gracias! Tu reporte de '+estado.toLowerCase()+' para '+ESPACIOS.find(e=>e.id===espacio).nombre+' quedó guardado en este dispositivo.';ev.target.reset();
 });
 document.getElementById('accesibilidad').addEventListener('click',function(){document.body.classList.toggle('text-large');this.setAttribute('aria-pressed',document.body.classList.contains('text-large')?'true':'false');});
-window.addEventListener('hashchange',function(){mostrar(pantallaDeLaUrl());});
-document.addEventListener('DOMContentLoaded',function(){renderDestacados();mostrar(pantallaDeLaUrl());});
+window.addEventListener('hashchange',function(){
+ const siguiente=pantallaDeLaUrl();
+ if(siguiente!=='reportar' && siguiente!==pantallaActual){pantallaAnterior=pantallaActual;}
+ pantallaActual=siguiente;
+ mostrar(siguiente);
+});
+document.addEventListener('DOMContentLoaded',function(){
+ renderDestacados();
+ pantallaActual=pantallaDeLaUrl();
+ mostrar(pantallaActual);
+});
