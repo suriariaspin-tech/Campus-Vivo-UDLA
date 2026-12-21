@@ -1,72 +1,64 @@
 <!DOCTYPE html>
-<!-- data-vista="todas": la app se adapta al celular y al computador.
-     data-vista="celular": su Figma es solo de teléfono; en el computador se ve dentro de un marco de celular
-     (lo decide docs/DESIGN.md, sección Layout). -->
-<html lang="es" data-vista="todas">
+<html lang="es" data-vista="celular">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Proyecto HCI</title>
-  <!-- Para instalarla en el celular (Agregar a pantalla de inicio): nombre e ícono en manifest.json e img/. -->
-  <script>
-    // El manifiesto solo sirve publicado (https). Abierto con doble clic (file://) el navegador lo bloquea
-    // y marca un error en la consola, así que en ese caso no se agrega.
-    if (location.protocol !== 'file:') {
-      const manifiesto = document.createElement('link');
-      manifiesto.rel = 'manifest';
-      manifiesto.href = 'manifest.json';
-      document.head.appendChild(manifiesto);
-    }
-  </script>
-  <link rel="icon" href="img/icono-192.png">
-  <link rel="apple-touch-icon" href="img/icono-192.png">
-  <meta name="theme-color" content="#8f0000">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#167a55">
+  <meta name="description" content="Consulta espacios y disponibilidad del campus UDLA con CampusVivo.">
+  <title>CampusVivo — UDLA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
-  <header class="barra">
-    <h1>Proyecto HCI</h1>
+  <header class="topbar">
+    <a class="marca" href="#/inicio" aria-label="CampusVivo, inicio"><span class="marca-icono">C</span><span>Campus<span class="marca-vivo">Vivo</span></span></a>
+    <button class="icon-button" id="accesibilidad" type="button" aria-label="Aumentar tamaño de texto">Aa</button>
   </header>
-
-  <main>
-    <!-- Una <section data-pantalla="..."> por pantalla del Figma (docs/03-figma.md).
-         El agente reemplaza estas dos pantallas de muestra con las del proyecto. -->
+  <main id="app" tabindex="-1">
     <section data-pantalla="inicio">
-      <h2>La plantilla funciona</h2>
-      <div class="tarjeta">
-        <p>Si ven esta página publicada, GitHub Pages está listo.</p>
-        <p>Siguiente paso: llenen los archivos de la carpeta <code>docs/</code> y pidan al agente la primera historia con <code>prompts/01-arrancar.md</code>.</p>
+      <div class="saludo"><p class="eyebrow">CAMPUS UDLA · QUITO</p><h1>Encuentra tu espacio</h1><p class="subtitulo">Tu campus, un poco más fácil.</p></div>
+      <a class="search-box" href="#/espacios"><span>⌕</span> Buscar biblioteca, cafetería o laboratorio</a>
+      <div class="section-heading"><div><p class="eyebrow">EXPLORA</p><h2>Mapa del campus</h2></div><span class="live-pill"><i></i> Datos de ejemplo</span></div>
+      <div class="mapa" role="img" aria-label="Mapa ilustrado del campus con biblioteca, cafetería y laboratorios">
+        <div class="mapa-camino camino-a"></div><div class="mapa-camino camino-b"></div>
+        <a class="pin pin-biblioteca" href="#/biblioteca"><span>▦</span><b>Biblioteca</b><small>87 %</small></a>
+        <a class="pin pin-cafe" href="#/cafeteria"><span>☕</span><b>Cafetería</b><small>18 min</small></a>
+        <a class="pin pin-lab" href="#/laboratorios"><span>⌘</span><b>Laboratorios</b><small>7 libres</small></a>
+        <span class="mapa-label">CAMPUS UDLA</span>
       </div>
-      <div class="acciones">
-        <a class="boton principal" href="#/prueba">Probar la navegación</a>
-      </div>
+      <div class="section-heading"><div><p class="eyebrow">AHORA</p><h2>Espacios destacados</h2></div><a href="#/espacios" class="text-link">Ver todos</a></div>
+      <div id="destacados" class="space-list"></div>
+      <a class="wide-action" href="#/buscar">¿Qué necesitas hacer hoy? <span>→</span></a>
     </section>
 
-    <section data-pantalla="prueba">
-      <h2>Segunda pantalla</h2>
-      <p>Esta pantalla se abrió con el enlace <code>#/prueba</code>. Así se conectan las pantallas del flujo.</p>
-      <p>Veces que abrieron esta pantalla en este navegador: <strong id="contador">0</strong> (se guarda con <code>js/datos.js</code>).</p>
-      <div class="acciones">
-        <a class="boton" href="#/inicio">Volver</a>
-      </div>
+    <section data-pantalla="espacios">
+      <p class="eyebrow">DIRECTORIO</p><h1>Explora el campus</h1><p class="subtitulo">Consulta la disponibilidad antes de desplazarte.</p>
+      <input id="buscar-espacio" class="input" type="search" placeholder="Buscar un espacio…" aria-label="Buscar un espacio">
+      <p class="field-label">Por categoría</p>
+      <div class="chips" id="filtros"><button class="chip selected" data-filtro="Todos">Todos</button><button class="chip" data-filtro="Estudio">Estudio</button><button class="chip" data-filtro="Comida">Comida</button><button class="chip" data-filtro="Laboratorios">Laboratorios</button></div>
+      <div id="lista-espacios" class="space-list"></div>
     </section>
+
+    <section data-pantalla="biblioteca"><button class="back-link" data-back>← Volver</button><p class="eyebrow">ESPACIO DE ESTUDIO</p><h1>Biblioteca</h1><p class="subtitulo">Un lugar para concentrarte y avanzar.</p><div class="detail-hero"><span class="detail-icon">▦</span><div><b>Ocupación referencial</b><strong>87 %</strong></div><span class="status busy">Alta ocupación</span></div><div class="metric-grid"><article class="metric"><strong>12</strong><span>Puestos libres</span></article><article class="metric"><strong>Bajo</strong><span>Nivel de ruido</span></article></div><article class="info-card"><b>Disponibilidad por zonas</b><p>Los datos de esta demostración son simulados y sirven para mostrar cómo se consultaría el espacio.</p><div class="zone-row"><span>Zona de estudio</span><b>Disponible</b></div><div class="zone-row"><span>Zona grupal</span><b>Ocupación media</b></div></article><p class="update-note">Actualización de demostración · 10:30</p><button class="button-primary favorite-toggle" data-favorite="biblioteca">♡ Guardar en favoritos</button><button class="button-secondary" data-report="biblioteca">Reportar ambiente</button></section>
+
+    <section data-pantalla="cafeteria"><button class="back-link" data-back>← Volver</button><p class="eyebrow">COMIDA</p><h1>Cafetería</h1><p class="subtitulo">Revisa la espera antes de acercarte.</p><div class="detail-hero"><span class="detail-icon">☕</span><div><b>Ocupación referencial</b><strong>96 %</strong></div><span class="status busy">Muy concurrido</span></div><div class="metric-grid"><article class="metric"><strong>18 min</strong><span>Espera estimada</span></article><article class="metric"><strong>Alta</strong><span>Ocupación</span></article></div><article class="info-card"><b>Ten en cuenta</b><p>El tiempo de espera es estimado y los datos son simulados para esta demostración.</p></article><p class="update-note">Actualización de demostración · 10:30</p><button class="button-primary favorite-toggle" data-favorite="cafeteria">♡ Guardar en favoritos</button><button class="button-secondary" data-report="cafeteria">Reportar ambiente</button></section>
+
+    <section data-pantalla="laboratorios"><button class="back-link" data-back>← Volver</button><p class="eyebrow">APRENDIZAJE</p><h1>Laboratorios</h1><p class="subtitulo">Consulta recursos y disponibilidad.</p><div class="detail-hero"><span class="detail-icon">⌘</span><div><b>Equipos disponibles</b><strong>7 libres</strong></div><span class="status available">Disponibles</span></div><div class="metric-grid"><article class="metric"><strong>Bloque  novo</strong><span>Ubicación referencial</span></article><article class="metric"><strong>Abierto</strong><span>Estado de ejemplo</span></article></div><article class="info-card"><b>Información del laboratorio</b><p>Los horarios, recursos y condiciones de acceso deben confirmarse con la información oficial de la universidad.</p></article><p class="update-note">Datos de demostración</p><button class="button-primary favorite-toggle" data-favorite="laboratorios">♡ Guardar en favoritos</button></section>
+
+    <section data-pantalla="buscar"><button class="back-link" data-back>← Volver</button><p class="eyebrow">ENCUENTRA TU LUGAR</p><h1>¿Qué necesitas hacer?</h1><p class="subtitulo">Elige una actividad y te mostramos opciones.</p><div class="need-list"><button class="need-card" data-need="Estudiar en silencio"><span>📚</span><b>Estudiar en silencio</b><i>→</i></button><button class="need-card" data-need="Comer algo"><span>☕</span><b>Comer algo</b><i>→</i></button><button class="need-card" data-need="Trabajar con laptop"><span>💻</span><b>Trabajar con laptop</b><i>→</i></button><button class="need-card" data-need="Reunirme"><span>👥</span><b>Reunirme</b><i>→</i></button></div></section>
+
+    <section data-pantalla="resultados"><button class="back-link" data-back>← Cambiar necesidad</button><p class="eyebrow">TUS OPCIONES</p><h1>Espacios para ti</h1><p id="resultado-sub" class="subtitulo">Alternativas según tu actividad.</p><div id="resultados-lista" class="space-list"></div></section>
+
+    <section data-pantalla="reportar"><button class="back-link" data-back>← Volver</button><p class="eyebrow">TU APORTE CUENTA</p><h1>Reportar ambiente</h1><p class="subtitulo">¿Cómo se siente este espacio ahora?</p><form id="form-reporte" class="info-card"><label class="field-label" for="reporte-espacio">Selecciona un espacio</label><select id="reporte-espacio" class="input"><option value="biblioteca">Biblioteca</option><option value="cafeteria">Cafetería</option><option value="laboratorios">Laboratorios</option></select><p class="field-label">¿Cómo está el ambiente?</p><div class="report-options"><label><input type="radio" name="estado" value="Tranquilo" required><span>😌<b>Tranquilo</b></span></label><label><input type="radio" name="estado" value="Normal"><span>😐<b>Normal</b></span></label><label><input type="radio" name="estado" value="Saturado"><span>😵<b>Saturado</b></span></label></div><button class="button-primary" type="submit">Enviar reporte</button><p id="reporte-confirmacion" class="success-message" role="status" hidden></p></form></section>
+
+    <section data-pantalla="favoritos"><p class="eyebrow">TUS ESPACIOS PREFERIDOS</p><h1>Guardados</h1><p class="subtitulo">Accede rápidamente a los lugares que consultas con frecuencia.</p><div id="favoritos-lista" class="space-list"></div><article class="info-card"><b>Consejo</b><p>Guarda espacios desde su pantalla de detalle para tenerlos aquí a mano.</p></article></section>
+
+    <section data-pantalla="perfil"><p class="eyebrow">CAMPUSVIVO</p><h1>Perfil</h1><div class="profile-card"><span class="avatar">U</span><div><b>Estudiante UDLA</b><p>Campus Quito</p></div></div><article class="info-card"><b>Preferencias</b><p>Consulta tus espacios guardados y personaliza la lectura de la aplicación con el botón Aa.</p><a class="setting-link" href="#/favoritos">Espacios favoritos <span>→</span></a><a class="setting-link" href="#/inicio">Acerca de CampusVivo <span>→</span></a></article></section>
   </main>
-
-  <!-- Scripts normales (sin type="module"), para que funcione también con doble clic. -->
-  <script src="js/datos.js"></script>
-  <script src="js/app.js"></script>
-  <script>
-    // Muestra de cómo guardar un dato: borrar cuando el agente construya la primera historia.
-    window.addEventListener('hashchange', function () {
-      if (location.hash === '#/prueba') {
-        const veces = Datos.leer('visitas', 0) + 1;
-        Datos.guardar('visitas', veces);
-        document.getElementById('contador').textContent = veces;
-      }
-    });
-  </script>
+  <nav class="bottom-nav" aria-label="Navegación principal"><a href="#/inicio" data-nav="inicio"><span>⌂</span>Mapa</a><a href="#/espacios" data-nav="espacios"><span>▦</span>Espacios</a><a href="#/favoritos" data-nav="favoritos"><span>♡</span>Guardados</a><a href="#/perfil" data-nav="perfil"><span>◯</span>Perfil</a></nav>
+  <script src="js/datos.js"></script><script src="js/app.js"></script>
 </body>
 </html>
